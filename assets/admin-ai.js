@@ -3,7 +3,7 @@
   "use strict";
 
   const L = window.LH_LIVE;
-  const DEFAULT_API_KEY = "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";
+  const DEFAULT_API_KEY = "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";
   const KEY_STORE = "laheista_openrouter_key";
   const MODEL_STORE = "laheista_openrouter_model";
 
