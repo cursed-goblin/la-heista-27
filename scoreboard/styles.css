@@ -2085,7 +2085,7 @@ details.bulk textarea { min-height: 88px; margin-bottom: 8px; }
   .tab { font-size: 7px; letter-spacing: .04em; }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: __off) {
   .ticker-track { animation: none; }
   .dot, .pulse { animation: none; }
   .drawer, .drawer-backdrop, .toast { transition: none; }

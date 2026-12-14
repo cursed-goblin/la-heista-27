@@ -620,7 +620,7 @@ body {
   .board-footer { min-height: 34px; padding: 6px 0; }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: __off) {
   .board-row { animation: none; }
   .live-pill .dot { animation: none; }
 }
@@ -2058,7 +2058,7 @@ details.advanced textarea {
   .title-actions { margin-top: 10px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: __off) {
   .scene, .crisis-card, .box-card { animation: none; }
   .timer-panel.is-done .timer-digits { animation: none; }
 }

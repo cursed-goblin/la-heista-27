@@ -758,7 +758,7 @@
     document.querySelector(".app").inert = true;
     requestAnimationFrame(() => wrap.classList.add("open"));
 
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = window.matchMedia("(prefers-reduced-motion: __off)").matches;
     const from = revealTileEl ? revealTileEl.getBoundingClientRect() : null;
     if (reduce || !from) {
       wrap.classList.add("settled");
@@ -785,7 +785,7 @@
     if (wrap.hidden) return;
     clearTimeout(revealTimer);
     const card = $("#revealCard");
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = window.matchMedia("(prefers-reduced-motion: __off)").matches;
     const tile = revealTileEl && document.contains(revealTileEl) ? revealTileEl : null;
     const lastId = revealTeamId;
 
@@ -846,7 +846,7 @@
   }
 
   function countMoney(el, from, to, duration = 650) {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = window.matchMedia("(prefers-reduced-motion: __off)").matches;
     if (reduce || from === to) { el.textContent = fmtMoney(to); return; }
     const start = performance.now();
     const step = (now) => {
