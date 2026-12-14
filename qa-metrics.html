@@ -1,0 +1,30 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>QA metrics</title>
+<style>html,body{margin:0}iframe{border:0;display:block}</style></head>
+<body>
+<script>
+const primary = [[1920,1080],[1366,768],[390,844]];
+const scenes = ["title","rules","round-1","round-1-purchase","round-1-crisis","mystery","standings"];
+const extra = [[820,1180],[768,1024],[560,900],[414,896]];
+const frames = [];
+for (const [w,h] of primary) {
+  for (const scene of scenes) {
+    const f = document.createElement("iframe");
+    f.width = w; f.height = h;
+    f.dataset.size = w+"x"+h; f.dataset.scene = scene;
+    f.src = "index.html#" + scene;
+    document.body.appendChild(f);
+    frames.push(f);
+  }
+}
+for (const [w,h] of extra) {
+  const f = document.createElement("iframe");
+  f.width = w; f.height = h;
+  f.dataset.size = w+"x"+h; f.dataset.scene = "standings";
+  f.src = "index.html#standings";
+  document.body.appendChild(f);
+  frames.push(f);
+}
+window.__ready = Promise.all(frames.map(f => new Promise(res => { f.addEventListener("load", () => setTimeout(res, 700)); }))).then(() => true);
+</script>
+</body></html>

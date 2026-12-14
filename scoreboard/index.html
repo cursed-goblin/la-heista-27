@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ece7db">
+<meta name="description" content="La Heista '27 — live asset standings, six rounds, six teams.">
+<title>La Heista '27 — Live Asset Standings</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2314110d'/%3E%3Crect x='8' y='8' width='48' height='48' fill='%23f04b23'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-size='28' font-weight='900' text-anchor='middle' fill='%2314110d'%3ELH%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="masthead">
+    <div class="masthead-meta">
+      <span class="meta-item"><span class="meta-swatch"></span>25 JAN 2027</span>
+      <span class="meta-item">THRISSUR · KERALA</span>
+      <span class="meta-item meta-center">MANAGEMENT FEST / EDITION 01</span>
+      <span class="meta-item meta-demo" id="demoChip">PREVIEW DATA</span>
+      <span class="meta-item meta-clock" id="clock">--:--</span>
+    </div>
+    <div class="masthead-main">
+      <div class="brand">
+        <h1 id="brandTitle">La Heista <span id="brandEdition">'27</span></h1>
+        <p id="brandSubtitle">Management Fest · Live Asset Standings</p>
+      </div>
+      <div class="masthead-side">
+        <div class="view-switch" role="tablist" aria-label="Dashboard views">
+          <button class="view-btn active" type="button" data-view="teams" role="tab" aria-selected="true">Teams</button>
+          <button class="view-btn" type="button" data-view="board" role="tab" aria-selected="false">Board</button>
+        </div>
+        <div class="live-pill"><span class="dot"></span> Live</div>
+        <button class="fs-btn" id="fsBtn" aria-label="Toggle fullscreen">Fullscreen <span aria-hidden="true">⛶</span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="status-strip" id="statusStrip" data-mode="idle">
+    <span class="status-index">00</span>
+    <span class="pulse" id="statusPulse" hidden></span>
+    <span class="status-kicker" id="statusKicker">Status</span>
+    <span class="status-main" id="statusMain">Loading…</span>
+    <span class="status-meta" id="statusMeta"></span>
+    <span class="status-updated" id="updatedAt">Updated —</span>
+  </div>
+
+  <div class="views" id="views">
+
+  <section class="teams-view" id="viewTeams" aria-label="Teams">
+    <div class="teams-head">
+      <div class="teams-title">
+        <span class="section-index">00</span>
+        <div>
+          <h2>The Contingents</h2>
+          <p>Six teams. Six rounds. One asset sheet. Open a tile for the full ledger.</p>
+        </div>
+      </div>
+      <div class="teams-tools">
+        <span class="teams-legend"><b id="teamCount">6</b> teams · <b id="roundCount">3</b> of <b id="roundTotal">6</b> rounds applied</span>
+        <button class="league-link" type="button" data-view="board">Live standings <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+    <div class="team-wall enter" id="teamWall"></div>
+    <div class="teams-foot">
+      <span class="teams-hint">Tap a tile · press 1–6</span>
+      <span>La Heista '27 / Contingents</span>
+    </div>
+  </section>
+
+  <main class="board" id="viewBoard" hidden aria-label="Standings">
+    <section class="board-left" aria-label="Standings">
+      <div class="podium" id="podium"></div>
+
+      <section class="standings-block">
+        <div class="section-head">
+          <span class="section-index">01</span>
+          <h2>Asset Standings</h2>
+          <span class="section-note" id="pointsNote">0 of 6 rounds applied</span>
+        </div>
+        <div class="table-wrap">
+          <table class="standings">
+            <thead>
+              <tr>
+                <th class="rank-col">Rank</th>
+                <th>Team</th>
+                <th>Establishment</th>
+                <th class="last-col">Last round</th>
+                <th class="num">Asset</th>
+              </tr>
+            </thead>
+            <tbody id="standingsBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <aside class="board-right" aria-label="Round results and schedule">
+      <section class="rail-block results-block">
+        <div class="section-head compact">
+          <span class="section-index">02</span>
+          <h2>Round Wire</h2>
+          <span class="section-note">Applied</span>
+        </div>
+        <ol class="feed" id="feed"></ol>
+        <div class="rail-foot"><span>Changes compound each round</span><span>Live</span></div>
+      </section>
+
+      <section class="rail-block schedule-block">
+        <div class="section-head compact">
+          <span class="section-index">03</span>
+          <h2>Round Schedule</h2>
+          <span class="section-note">R1–R6</span>
+        </div>
+        <ul class="events" id="eventsList"></ul>
+        <div class="rail-foot"><span>Six rounds</span><span>25.01.27</span></div>
+      </section>
+    </aside>
+  </main>
+
+  </div>
+
+  <footer class="ticker" aria-label="Live wire">
+    <div class="ticker-label">Wire</div>
+    <div class="ticker-window"><div class="ticker-track" id="ticker"></div></div>
+    <div class="ticker-end" aria-hidden="true"><span class="barcode"></span><span>LH/27</span></div>
+  </footer>
+
+</div>
+
+<div class="reveal" id="reveal" hidden>
+  <div class="reveal-scrim" data-close-reveal></div>
+  <article class="reveal-card" id="revealCard" role="dialog" aria-modal="true" aria-labelledby="revealName" tabindex="-1">
+    <header class="reveal-top">
+      <span class="reveal-kicker" id="revealKicker">Contingent 01 / La Heista '27</span>
+      <button class="reveal-close" id="revealClose" type="button" data-close-reveal aria-label="Close team dossier">Close <span aria-hidden="true">✕</span></button>
+    </header>
+    <div class="reveal-body" id="revealBody"></div>
+    <footer class="reveal-foot">
+      <button class="reveal-step" id="revealPrev" type="button"><span aria-hidden="true">←</span> Prev team</button>
+      <span class="reveal-hint">Esc to close · ← → to browse</span>
+      <button class="reveal-step" id="revealNext" type="button">Next team <span aria-hidden="true">→</span></button>
+    </footer>
+  </article>
+</div>
+
+<button class="admin-fab" id="adminFab" hidden>Control room</button>
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Control room">
+  <div class="drawer-head">
+    <div>
+      <span class="drawer-kicker">La Heista '27 / Ops</span>
+      <h2>Control Room</h2>
+    </div>
+    <button class="icon-btn" id="closeDrawer" aria-label="Close control room">✕</button>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-tab="rounds" role="tab">Rounds</button>
+    <button class="tab" data-tab="teams" role="tab">Teams</button>
+    <button class="tab" data-tab="settings" role="tab">Setup</button>
+  </div>
+
+  <div class="tab-panels">
+
+    <section class="tab-panel active" data-panel="rounds">
+      <p class="panel-lede">Apply a round once it has been played. Every impact compounds on the team’s current asset value.</p>
+      <div class="round-summary" id="roundSummary"></div>
+      <div class="admin-rounds" id="roundsAdmin"></div>
+    </section>
+
+    <section class="tab-panel" data-panel="teams">
+      <p class="panel-lede">Name the six teams, assign each an establishment and set the starting asset. These values feed every round.</p>
+
+      <form id="teamForm" autocomplete="off">
+        <div class="field"><label for="tName">Team name</label><input id="tName" required placeholder="Team 01"></div>
+        <div class="field">
+          <label for="tEstablishment">Establishment</label>
+          <input id="tEstablishment" list="establishmentList" placeholder="Hospital">
+          <span class="field-note">Pick one from the brief so round impacts land on the right team. Leave blank if unused.</span>
+        </div>
+        <div class="row">
+          <div class="field"><label for="tShort">Short code</label><input id="tShort" maxlength="4" placeholder="T01"></div>
+          <div class="field"><label for="tColor">Colour</label><input id="tColor" type="color" value="#f04b23"></div>
+        </div>
+        <div class="field"><label for="tStart">Starting asset</label><input id="tStart" type="number" min="0" step="1000" placeholder="1000000"></div>
+        <div class="form-actions">
+          <button class="primary" id="teamSubmit" type="submit">Add team</button>
+          <button class="ghost" id="cancelTeamEdit" type="button" hidden>Cancel</button>
+        </div>
+      </form>
+
+      <datalist id="establishmentList"></datalist>
+
+      <button class="ghost wide spaced" id="seedEstablishmentsBtn" type="button">Assign the brief’s establishments</button>
+
+      <details class="bulk">
+        <summary>Bulk add teams</summary>
+        <textarea id="bulkTeams" rows="4" placeholder="Team 01 | Hospital | T01 | #e2606b | 1000000"></textarea>
+        <button class="ghost wide" id="bulkTeamsBtn" type="button">Add teams from list</button>
+      </details>
+
+      <div class="list-head"><span>All teams</span><span>Edit · delete</span></div>
+      <div class="admin-list" id="teamsAdmin"></div>
+    </section>
+
+    <section class="tab-panel" data-panel="settings">
+      <p class="panel-lede">Fest identity, currency, base asset and the public wire.</p>
+
+      <form id="settingsForm" autocomplete="off">
+        <div class="row">
+          <div class="field"><label for="sFest">Fest name</label><input id="sFest"></div>
+          <div class="field"><label for="sEdition">Edition</label><input id="sEdition"></div>
+        </div>
+        <div class="field"><label for="sSubtitle">Subtitle</label><input id="sSubtitle"></div>
+        <div class="row">
+          <div class="field"><label for="sCurrency">Currency symbol</label><input id="sCurrency" maxlength="3"></div>
+          <div class="field"><label for="sDefaultAsset">Default starting asset</label><input id="sDefaultAsset" type="number" min="0" step="1000"></div>
+        </div>
+        <div class="field"><label for="sTicker">Ticker lines (one per line)</label><textarea id="sTicker" rows="4"></textarea></div>
+        <label class="checkline"><input id="sDemo" type="checkbox"> Show preview badge</label>
+        <button class="primary spaced" type="submit">Save settings</button>
+      </form>
+
+      <div class="divider"></div>
+
+      <h3 class="setup-title">Data &amp; backup</h3>
+      <p class="data-summary" id="dataSummary"></p>
+      <div class="row">
+        <button class="ghost" id="exportBtn" type="button">JSON backup</button>
+        <button class="ghost" id="importBtn" type="button">Restore backup</button>
+      </div>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+      <button class="ghost wide spaced" id="exportCsvBtn" type="button">Export standings CSV</button>
+      <div class="row">
+        <button class="ghost" id="sampleBtn" type="button">Reload demo</button>
+        <button class="ghost danger" id="clearBtn" type="button">Start empty</button>
+      </div>
+      <p class="hint">Prototype: changes save to this browser only. In production the same panel writes to Firestore, so every device sees the same board.</p>
+    </section>
+
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

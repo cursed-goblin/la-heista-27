@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ece7db">
+<meta name="description" content="La Heista '27 asset auction — live stage, timers and final standings.">
+<title>La Heista '27 — Asset Auction</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2314110d'/%3E%3Crect x='8' y='8' width='48' height='48' fill='%23f04b23'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-size='28' font-weight='900' text-anchor='middle' fill='%2314110d'%3ELH%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/live.css">
+<script>
+  try {
+    var savedTheme = localStorage.getItem("laheista_live_theme");
+    if (savedTheme === "dark" || savedTheme === "light") {
+      document.documentElement.dataset.theme = savedTheme;
+    }
+  } catch (error) {}
+</script>
+</head>
+<body class="stage-body">
+<div class="stage" id="stage" data-scene="title">
+
+  <header class="stage-meta">
+    <span class="meta-item"><span class="swatch" aria-hidden="true"></span><span id="metaDate">25 JAN 2027</span></span>
+    <span class="meta-item" id="metaVenue">THRISSUR · KERALA</span>
+    <span class="meta-item meta-center" id="metaStrap">MANAGEMENT FEST / ASSET AUCTION</span>
+    <span class="meta-spacer"></span>
+    <button class="meta-button" id="fullscreenBtn" type="button" aria-label="Toggle fullscreen" title="Fullscreen (F)">
+      <span aria-hidden="true">⛶</span>
+    </button>
+    <button class="meta-button theme-button" id="themeBtn" type="button" aria-label="Switch colour theme">
+      <span class="theme-symbol" aria-hidden="true">◐</span>
+      <span class="theme-long" data-theme-label>Dark</span>
+    </button>
+    <span class="meta-item clock" id="clock">--:--</span>
+  </header>
+
+  <main class="stage-main" id="stageMain">
+
+    <section class="scene scene-title is-active" data-scene="title" id="sceneTitle">
+      <div class="title-copy">
+        <p class="scene-kicker"><span class="kicker-rule" aria-hidden="true"></span><span id="titleKicker">MANAGEMENT FEST / ASSET AUCTION</span></p>
+        <h1 class="title-name"><span id="titleName">La Heista</span> <span class="title-edition" id="titleEdition">'27</span></h1>
+        <p class="title-label" id="titleAuctionLabel">Asset Auction</p>
+        <p class="title-tagline" id="titleTagline">Six teams. Three rounds. One final reveal.</p>
+        <div class="title-actions">
+          <button class="stage-btn primary" id="beginBtn" type="button">Enter the auction <span class="btn-arrow" aria-hidden="true">→</span></button>
+          <button class="stage-btn ghost" id="rulesBtn" type="button">Read the rules</button>
+        </div>
+      </div>
+      <aside class="title-aside" aria-hidden="true">
+        <span class="title-index">01</span>
+        <div class="title-facts" id="titleFacts"></div>
+      </aside>
+    </section>
+
+    <section class="scene scene-rules" data-scene="rules" id="sceneRules" hidden>
+      <div class="scene-head">
+        <div class="scene-head-copy">
+          <p class="scene-kicker" id="rulesKicker">Before the first bid</p>
+          <h2 class="scene-title" id="rulesTitle">Rules of the room</h2>
+        </div>
+        <button class="stage-btn ghost small" id="pdfBtn" type="button">Save rules as PDF</button>
+      </div>
+      <p class="rules-intro" id="rulesIntro"></p>
+      <div class="rules-layout">
+        <section class="rules-panel">
+          <div class="rules-panel-head">
+            <h3 id="lotsTitle">The lots</h3>
+            <span id="basePriceLabel">Base price</span>
+          </div>
+          <ol class="lot-list" id="lotList"></ol>
+        </section>
+        <section class="rules-panel rules-panel-how">
+          <h3 id="howTitle">How the room runs</h3>
+          <ol class="how-list" id="howList"></ol>
+          <div class="rules-schedule">
+            <h3 id="scheduleTitle">Round schedule</h3>
+            <div class="schedule-list" id="scheduleList"></div>
+          </div>
+        </section>
+      </div>
+      <div class="scene-actions">
+        <button class="stage-btn ghost" id="rulesBackBtn" type="button">Back to the top</button>
+        <div class="scene-actions-right">
+          <span class="scene-hint" id="pdfHint"></span>
+          <button class="stage-btn primary" id="startFirstBtn" type="button">Start Round 01</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene scene-round" data-scene="round" id="sceneRound" hidden>
+      <div class="round-head">
+        <div class="round-id">
+          <span class="round-number" id="roundNumber">01</span>
+          <span class="round-of" id="roundOf">Round 01 of 03</span>
+        </div>
+        <div class="round-copy">
+          <p class="scene-kicker" id="roundKicker">The opening bid</p>
+          <h2 class="scene-title" id="roundTitle">The Buy</h2>
+        </div>
+        <div class="round-progress" id="roundProgress" aria-hidden="true"></div>
+      </div>
+      <div class="round-body" id="roundBody"></div>
+    </section>
+
+    <section class="scene scene-mystery" data-scene="mystery" id="sceneMystery" hidden>
+      <div class="scene-head">
+        <div class="scene-head-copy">
+          <p class="scene-kicker" id="mysteryKicker">After Round 03</p>
+          <h2 class="scene-title" id="mysteryTitle">Mystery boxes</h2>
+        </div>
+        <span class="mystery-note" id="mysteryNote">One box per team</span>
+      </div>
+      <p class="mystery-intro" id="mysteryIntro"></p>
+      <div class="box-grid" id="boxGrid"></div>
+      <div class="scene-actions">
+        <button class="stage-btn ghost" id="mysteryBackBtn" type="button">Back to Round 03</button>
+
+        <div class="scene-actions-right">
+          <span class="mystery-status" id="mysteryStatus"></span>
+          <button class="stage-btn ghost" id="revealAllBtn" type="button">Reveal all</button>
+          <button class="stage-btn primary" id="finalBtn" type="button" disabled>Final standings</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene scene-standings" data-scene="standings" id="sceneStandings" hidden>
+      <div class="standings-head">
+        <p class="scene-kicker" id="standingsKicker">The room settles</p>
+        <div class="standings-headline">
+          <span class="board-index" id="boardIndex">01</span>
+          <h2 id="boardTitle">Final Standings</h2>
+          <span class="board-note" id="boardNote"></span>
+        </div>
+        <div class="standings-live">
+          <span class="live-pill"><span class="dot" aria-hidden="true"></span><span id="liveLabel">Live</span></span>
+          <span class="updated-label" id="updatedLabel">Updated —</span>
+        </div>
+      </div>
+      <div class="standings-board" id="standingsBoard">
+        <ol class="board-list" id="leaderboard" aria-label="Final team asset leaderboard"></ol>
+      </div>
+      <div class="scene-actions standings-actions">
+        <span class="standings-foot" id="standingsFoot"></span>
+        <div class="scene-actions-right">
+          <button class="stage-btn ghost" id="backToBoxesBtn" type="button">Back to boxes</button>
+          <button class="stage-btn ghost" id="replayBtn" type="button">Replay</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="stage-foot">
+    <span id="footLeft">Live asset ledger</span>
+    <span class="stage-progress" id="stageProgress" aria-hidden="true"></span>
+    <span id="footRight">← → to move · Space starts or pauses a timer · F for fullscreen</span>
+  </footer>
+
+</div>
+
+<script src="assets/seed.js"></script>
+<script src="assets/stage.js"></script>
+</body>
+</html>

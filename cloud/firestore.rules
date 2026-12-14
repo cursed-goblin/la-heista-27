@@ -1,0 +1,130 @@
+rules_version = '2';
+
+// La Heista '27 — production Firestore rules
+// Public: read-only board. Admin: Google sign-in + allowlist doc + server-side checks.
+// Paste into Firebase Console → Firestore Database → Rules → Publish.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function validTeam() {
+      return request.resource.data.keys().hasOnly(['name', 'short', 'color', 'order'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 80
+        && request.resource.data.short is string
+        && request.resource.data.short.size() <= 4
+        && request.resource.data.color is string
+        && request.resource.data.color.matches('^#[0-9a-fA-F]{6}$')
+        && request.resource.data.order is int;
+    }
+
+    function validEvent() {
+      return request.resource.data.keys().hasOnly(['name', 'time', 'venue', 'category', 'status', 'order'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 100
+        && request.resource.data.time is string
+        && request.resource.data.time.matches('^([01][0-9]|2[0-3]):[0-5][0-9]$')
+        && request.resource.data.venue is string
+        && request.resource.data.venue.size() <= 120
+        && request.resource.data.category is string
+        && request.resource.data.category.size() <= 40
+        && request.resource.data.status in ['upcoming', 'live', 'completed']
+        && request.resource.data.order is int;
+    }
+
+    // A result's document ID is its slot: "<eventId>__p<position>".
+    // Enforcing that in rules makes duplicate positions impossible to write,
+    // even if two admins submit at the same moment. No transaction needed
+    // for uniqueness — see cloud/results.js for the matching client helper.
+    function validResult(id) {
+      return request.resource.data.keys().hasOnly([
+          'eventId', 'teamId', 'position', 'names', 'score', 'points', 'published', 'at'
+        ])
+        && request.resource.data.eventId is string
+        && request.resource.data.eventId.size() <= 100
+        && request.resource.data.teamId is string
+        && request.resource.data.teamId.size() <= 100
+        && exists(/databases/$(database)/documents/events/$(request.resource.data.eventId))
+        && exists(/databases/$(database)/documents/teams/$(request.resource.data.teamId))
+        && request.resource.data.position in [1, 2, 3]
+        && id == request.resource.data.eventId + '__p' + string(request.resource.data.position)
+        && request.resource.data.names is string
+        && request.resource.data.names.size() <= 300
+        && request.resource.data.score is string
+        && request.resource.data.score.size() <= 120
+        && (!('points' in request.resource.data)
+            || (request.resource.data.points is int
+                && request.resource.data.points >= 0
+                && request.resource.data.points <= 100))
+        && request.resource.data.published is bool
+        && request.resource.data.at is string
+        && request.resource.data.at.size() <= 40;
+    }
+
+    // Fest identity / points / ticker. Public can read, only admins can write.
+    match /config/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Teams. Public read, admin write, shape validated.
+    match /teams/{teamId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && validTeam();
+      allow delete: if isAdmin();
+    }
+
+    // Events. Public read, admin write, shape validated.
+    match /events/{eventId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && validEvent();
+      allow delete: if isAdmin();
+    }
+
+    // Results. Public can only read published results.
+    // The public board query MUST include: where('published', '==', true)
+    match /results/{resultId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow create: if isAdmin() && validResult(resultId);
+      allow update: if isAdmin() && validResult(resultId);
+      allow delete: if isAdmin();
+    }
+
+    // Admin allowlist. A user may read only their own entry; nobody can write
+    // from the client. Create the first admin manually in the Firebase Console.
+    match /admins/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // Append-only audit trail. Admin can read and create; nobody can edit or erase.
+    match /audit/{logId} {
+      allow read: if isAdmin();
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasOnly(['action', 'target', 'details', 'uid', 'email', 'at'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.action is string
+        && request.resource.data.action.size() <= 60
+        && request.resource.data.target is string
+        && request.resource.data.target.size() <= 200
+        && request.resource.data.details is string
+        && request.resource.data.details.size() <= 2000
+        && request.resource.data.email is string
+        && request.resource.data.email.size() <= 200
+        && request.resource.data.at is string
+        && request.resource.data.at.size() <= 40;
+      allow update, delete: if false;
+    }
+  }
+}
