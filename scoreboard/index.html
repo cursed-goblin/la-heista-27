@@ -14,9 +14,9 @@
 
   <header class="masthead">
     <div class="masthead-meta">
-      <span class="meta-item"><span class="meta-swatch"></span>25 JAN 2027</span>
-      <span class="meta-item">THRISSUR · KERALA</span>
-      <span class="meta-item meta-center">MANAGEMENT FEST / EDITION 01</span>
+      <span class="meta-item"><span class="meta-swatch"></span><span data-t="sb.date" data-tg="Masthead" data-tl="Date line" data-ev="date">25 JAN 2027</span></span>
+      <span class="meta-item" data-t="sb.venue" data-tg="Masthead" data-tl="Venue line" data-ev="venue">THRISSUR · KERALA</span>
+      <span class="meta-item meta-center" data-t="sb.strap" data-tg="Masthead" data-tl="Top strapline">MANAGEMENT FEST / EDITION 01</span>
       <span class="meta-item meta-demo" id="demoChip">PREVIEW DATA</span>
       <span class="meta-item meta-clock" id="clock">--:--</span>
     </div>
@@ -27,17 +27,17 @@
       </div>
       <div class="masthead-side">
         <div class="view-switch" role="tablist" aria-label="Dashboard views">
-          <button class="view-btn active" type="button" data-view="teams" role="tab" aria-selected="true">Teams</button>
-          <button class="view-btn" type="button" data-view="board" role="tab" aria-selected="false">Board</button>
+          <button class="view-btn active" type="button" data-view="teams" role="tab" aria-selected="true" data-t="sb.tabTeams" data-tg="Masthead" data-tl="View tab: teams">Teams</button>
+          <button class="view-btn" type="button" data-view="board" role="tab" aria-selected="false" data-t="sb.tabBoard" data-tg="Masthead" data-tl="View tab: board">Board</button>
         </div>
-        <div class="live-pill"><span class="dot"></span> Live</div>
-        <button class="fs-btn" id="fsBtn" aria-label="Toggle fullscreen">Fullscreen <span aria-hidden="true">⛶</span></button>
+        <div class="live-pill"><span class="dot"></span> <span data-t="sb.live" data-tg="Masthead" data-tl="Live badge">Live</span></div>
+        <button class="fs-btn" id="fsBtn" aria-label="Toggle fullscreen"><span data-t="sb.fullscreen" data-tg="Masthead" data-tl="Fullscreen button">Fullscreen</span> <span aria-hidden="true">⛶</span></button>
       </div>
     </div>
   </header>
 
   <div class="status-strip" id="statusStrip" data-mode="idle">
-    <span class="status-index">00</span>
+    <span class="status-index" data-t="sb.statusIdx" data-tg="Status strip" data-tl="Status number">00</span>
     <span class="pulse" id="statusPulse" hidden></span>
     <span class="status-kicker" id="statusKicker">Status</span>
     <span class="status-main" id="statusMain">Loading…</span>
@@ -50,21 +50,21 @@
   <section class="teams-view" id="viewTeams" aria-label="Teams">
     <div class="teams-head">
       <div class="teams-title">
-        <span class="section-index">00</span>
+        <span class="section-index" data-t="sb.teamsIdx" data-tg="Teams view" data-tl="Section number">00</span>
         <div>
-          <h2>The Contingents</h2>
-          <p>Six teams. Six rounds. One asset sheet. Open a tile for the full ledger.</p>
+          <h2 data-t="sb.teamsTitle" data-tg="Teams view" data-tl="Heading">The Contingents</h2>
+          <p data-t="sb.teamsLede" data-tg="Teams view" data-tl="Intro line">Six teams. Six rounds. One asset sheet. Open a tile for the full ledger.</p>
         </div>
       </div>
       <div class="teams-tools">
         <span class="teams-legend"><b id="teamCount">6</b> teams · <b id="roundCount">3</b> of <b id="roundTotal">6</b> rounds applied</span>
-        <button class="league-link" type="button" data-view="board">Live standings <span aria-hidden="true">→</span></button>
+        <button class="league-link" type="button" data-view="board"><span data-t="sb.liveStandings" data-tg="Teams view" data-tl="Link to standings">Live standings</span> <span aria-hidden="true">→</span></button>
       </div>
     </div>
     <div class="team-wall enter" id="teamWall"></div>
     <div class="teams-foot">
-      <span class="teams-hint">Tap a tile · press 1–6</span>
-      <span>La Heista '27 / Contingents</span>
+      <span class="teams-hint" data-t="sb.teamsHint" data-tg="Teams view" data-tl="Hint line">Tap a tile · press 1–6</span>
+      <span data-t="sb.teamsFoot" data-tg="Teams view" data-tl="Footer line">La Heista '27 / Contingents</span>
     </div>
   </section>
 
@@ -74,19 +74,19 @@
 
       <section class="standings-block">
         <div class="section-head">
-          <span class="section-index">01</span>
-          <h2>Asset Standings</h2>
+          <span class="section-index" data-t="sb.standIdx" data-tg="Standings" data-tl="Section number">01</span>
+          <h2 data-t="sb.standTitle" data-tg="Standings" data-tl="Heading">Asset Standings</h2>
           <span class="section-note" id="pointsNote">0 of 6 rounds applied</span>
         </div>
         <div class="table-wrap">
           <table class="standings">
             <thead>
               <tr>
-                <th class="rank-col">Rank</th>
-                <th>Team</th>
-                <th>Establishment</th>
-                <th class="last-col">Last round</th>
-                <th class="num">Asset</th>
+                <th class="rank-col" data-t="sb.thRank" data-tg="Standings table" data-tl="Column: rank">Rank</th>
+                <th data-t="sb.thTeam" data-tg="Standings table" data-tl="Column: team">Team</th>
+                <th data-t="sb.thEst" data-tg="Standings table" data-tl="Column: establishment">Establishment</th>
+                <th class="last-col" data-t="sb.thLast" data-tg="Standings table" data-tl="Column: last round">Last round</th>
+                <th class="num" data-t="sb.thAsset" data-tg="Standings table" data-tl="Column: asset">Asset</th>
               </tr>
             </thead>
             <tbody id="standingsBody"></tbody>
@@ -98,22 +98,22 @@
     <aside class="board-right" aria-label="Round results and schedule">
       <section class="rail-block results-block">
         <div class="section-head compact">
-          <span class="section-index">02</span>
-          <h2>Round Wire</h2>
-          <span class="section-note">Applied</span>
+          <span class="section-index" data-t="sb.wireIdx" data-tg="Round wire" data-tl="Section number">02</span>
+          <h2 data-t="sb.wireTitle" data-tg="Round wire" data-tl="Heading">Round Wire</h2>
+          <span class="section-note" data-t="sb.wireNote" data-tg="Round wire" data-tl="Note">Applied</span>
         </div>
         <ol class="feed" id="feed"></ol>
-        <div class="rail-foot"><span>Changes compound each round</span><span>Live</span></div>
+        <div class="rail-foot"><span data-t="sb.wireFootL" data-tg="Round wire" data-tl="Footer left">Changes compound each round</span><span data-t="sb.wireFootR" data-tg="Round wire" data-tl="Footer right">Live</span></div>
       </section>
 
       <section class="rail-block schedule-block">
         <div class="section-head compact">
-          <span class="section-index">03</span>
-          <h2>Round Schedule</h2>
-          <span class="section-note">R1–R6</span>
+          <span class="section-index" data-t="sb.schedIdx" data-tg="Round schedule" data-tl="Section number">03</span>
+          <h2 data-t="sb.schedTitle" data-tg="Round schedule" data-tl="Heading">Round Schedule</h2>
+          <span class="section-note" data-t="sb.schedNote" data-tg="Round schedule" data-tl="Note">R1–R6</span>
         </div>
         <ul class="events" id="eventsList"></ul>
-        <div class="rail-foot"><span>Six rounds</span><span>25.01.27</span></div>
+        <div class="rail-foot"><span data-t="sb.schedFootL" data-tg="Round schedule" data-tl="Footer left">Six rounds</span><span data-t="sb.schedFootR" data-tg="Round schedule" data-tl="Footer right (date)">25.01.27</span></div>
       </section>
     </aside>
   </main>
@@ -121,9 +121,9 @@
   </div>
 
   <footer class="ticker" aria-label="Live wire">
-    <div class="ticker-label">Wire</div>
+    <div class="ticker-label" data-t="sb.tickerLabel" data-tg="Bottom ticker" data-tl="Ticker label">Wire</div>
     <div class="ticker-window"><div class="ticker-track" id="ticker"></div></div>
-    <div class="ticker-end" aria-hidden="true"><span class="barcode"></span><span>LH/27</span></div>
+    <div class="ticker-end" aria-hidden="true"><span class="barcode"></span><span data-t="sb.tickerCode" data-tg="Bottom ticker" data-tl="Ticker code">LH/27</span></div>
   </footer>
 
 </div>
@@ -133,13 +133,13 @@
   <article class="reveal-card" id="revealCard" role="dialog" aria-modal="true" aria-labelledby="revealName" tabindex="-1">
     <header class="reveal-top">
       <span class="reveal-kicker" id="revealKicker">Contingent 01 / La Heista '27</span>
-      <button class="reveal-close" id="revealClose" type="button" data-close-reveal aria-label="Close team dossier">Close <span aria-hidden="true">✕</span></button>
+      <button class="reveal-close" id="revealClose" type="button" data-close-reveal aria-label="Close team dossier"><span data-t="sb.close" data-tg="Team dossier" data-tl="Close button">Close</span> <span aria-hidden="true">✕</span></button>
     </header>
     <div class="reveal-body" id="revealBody"></div>
     <footer class="reveal-foot">
-      <button class="reveal-step" id="revealPrev" type="button"><span aria-hidden="true">←</span> Prev team</button>
-      <span class="reveal-hint">Esc to close · ← → to browse</span>
-      <button class="reveal-step" id="revealNext" type="button">Next team <span aria-hidden="true">→</span></button>
+      <button class="reveal-step" id="revealPrev" type="button"><span aria-hidden="true">←</span> <span data-t="sb.prevTeam" data-tg="Team dossier" data-tl="Previous button">Prev team</span></button>
+      <span class="reveal-hint" data-t="sb.revealHint" data-tg="Team dossier" data-tl="Hint line">Esc to close · ← → to browse</span>
+      <button class="reveal-step" id="revealNext" type="button"><span data-t="sb.nextTeam" data-tg="Team dossier" data-tl="Next button">Next team</span> <span aria-hidden="true">→</span></button>
     </footer>
   </article>
 </div>
@@ -245,6 +245,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="../assets/texts.js"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>
 </body>

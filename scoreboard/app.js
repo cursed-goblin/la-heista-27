@@ -4,6 +4,7 @@
   /* ---------------- constants & helpers ---------------- */
 
   const STORAGE_KEY = "laheista_scoreboard_v4";
+  const TX = (key, fallback) => (window.LH_TEXTS ? window.LH_TEXTS.get(key, fallback) : fallback);
   const PALETTE = [
     "#e2606b", "#e0a458", "#7fb069", "#6fa8dc", "#b39ddb", "#f4d35e",
     "#9db4c0", "#d98ba0", "#8ecae6", "#ffb703", "#90be6d", "#f28482"
@@ -758,7 +759,7 @@
     document.querySelector(".app").inert = true;
     requestAnimationFrame(() => wrap.classList.add("open"));
 
-    const reduce = window.matchMedia("(prefers-reduced-motion: __off)").matches;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const from = revealTileEl ? revealTileEl.getBoundingClientRect() : null;
     if (reduce || !from) {
       wrap.classList.add("settled");
@@ -785,7 +786,7 @@
     if (wrap.hidden) return;
     clearTimeout(revealTimer);
     const card = $("#revealCard");
-    const reduce = window.matchMedia("(prefers-reduced-motion: __off)").matches;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const tile = revealTileEl && document.contains(revealTileEl) ? revealTileEl : null;
     const lastId = revealTeamId;
 
@@ -846,7 +847,7 @@
   }
 
   function countMoney(el, from, to, duration = 650) {
-    const reduce = window.matchMedia("(prefers-reduced-motion: __off)").matches;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce || from === to) { el.textContent = fmtMoney(to); return; }
     const start = performance.now();
     const step = (now) => {
@@ -901,7 +902,7 @@
     list.innerHTML = rounds.map((round) => {
       const st = roundState(round);
       const chip = st === "applied" ? "done" : st === "next" ? "next" : "";
-      const label = st === "applied" ? "Applied" : st === "next" ? "Up next" : "Queued";
+      const label = st === "applied" ? TX("sb.applied", "Applied") : st === "next" ? TX("sb.upNext", "Up next") : TX("sb.queued", "Queued");
       return (
         '<li class="event-row">' +
           '<span class="event-time">R' + pad2(round.number) + '</span>' +
@@ -973,7 +974,7 @@
       const applied = st === "applied";
       const entries = roundEntries(round.id);
       const isMystery = round.type === "mystery";
-      const stateLabel = applied ? "Applied" : st === "next" ? "Up next" : "Queued";
+      const stateLabel = applied ? TX("sb.applied", "Applied") : st === "next" ? TX("sb.upNext", "Up next") : TX("sb.queued", "Queued");
 
       const situations = round.situations.map((s) => {
         const owners = state.teams.filter((t) => norm(t.establishment) === norm(s.establishment));
@@ -1039,7 +1040,7 @@
         (!isMystery || state.teams.every((t) => state.boxAssignments[t.id]));
 
       const actions = applied
-        ? '<div class="round-actions"><span class="round-note">Applied ' + esc(fmtStamp(state.appliedRounds[round.id])) + '</span>' +
+        ? '<div class="round-actions"><span class="round-note">' + esc(TX("sb.applied", "Applied")) + ' ' + esc(fmtStamp(state.appliedRounds[round.id])) + '</span>' +
           '<button class="ghost danger compact" type="button" data-action="unapply-round" data-id="' + esc(round.id) + '">Undo round</button></div>'
         : '<div class="round-actions"><span class="round-note">' +
           (isMystery ? "Assign one box per team, then apply." : "Applies these impacts to current assets.") +
@@ -1661,6 +1662,7 @@
   setView(location.hash === "#board" ? "board" : "teams", { push: false });
   renderAll();
   tickClock();
+  window.addEventListener("lh-texts-changed", () => { try { renderAll(); } catch (err) { /* ignore */ } });
   setInterval(tickClock, 1000);
   setInterval(() => {
     renderStatusStrip();

@@ -620,7 +620,7 @@ body {
   .board-footer { min-height: 34px; padding: 6px 0; }
 }
 
-@media (prefers-reduced-motion: __off) {
+@media (prefers-reduced-motion: reduce) {
   .board-row { animation: none; }
   .live-pill .dot { animation: none; }
 }
@@ -2058,7 +2058,7 @@ details.advanced textarea {
   .title-actions { margin-top: 10px; }
 }
 
-@media (prefers-reduced-motion: __off) {
+@media (prefers-reduced-motion: reduce) {
   .scene, .crisis-card, .box-card { animation: none; }
   .timer-panel.is-done .timer-digits { animation: none; }
 }
@@ -2399,7 +2399,7 @@ details.advanced textarea {
   bottom: 0;
   z-index: 50;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   background: var(--paper-2, var(--paper));
   border-top: 1.5px solid var(--ink);
   padding: 5px 4px calc(5px + env(safe-area-inset-bottom, 0px));
@@ -2613,3 +2613,11 @@ details.advanced textarea {
   max-height: 120px;
   resize: none;
 }
+
+
+/* control room: Text tab */
+.text-group { margin-top: 12px; }
+.text-group > summary { cursor: pointer; font-weight: 700; }
+.text-count { margin-left: 6px; font-weight: 400; color: var(--dim, #8a8379); font-size: .85em; }
+.text-row[hidden], .text-group[hidden] { display: none; }
+.text-row textarea { width: 100%; resize: vertical; font: inherit; }

@@ -467,6 +467,30 @@
 
   </form>
 
+  <!-- ==================== TAB: SITE TEXT ==================== -->
+  <section class="admin-tab-pane" data-tab="text">
+    <section class="admin-panel">
+      <div class="admin-panel-head">
+        <h2>Site text</h2>
+        <span id="textStatus"></span>
+      </div>
+      <div class="admin-panel-body">
+        <p class="admin-help">Edit any word on the <b>scoreboard</b> page: date, venue, headings, table columns, buttons, footers. Leave a box empty to keep the default. Changes show live on open pages. Words on the main stage (title, rules, rounds, boxes, buttons) are under <b>Show</b> › Show identity and Interface words.</p>
+        <div class="field" style="margin-top:10px;">
+          <label for="textSearch">Find a word</label>
+          <input id="textSearch" type="search" placeholder="Type to filter, e.g. date, rank, venue" autocomplete="off">
+        </div>
+        <div id="textEditorHost"></div>
+        <div class="admin-grid" style="margin-top:12px;">
+          <button class="btn" type="button" id="textDownload">Download text backup</button>
+          <button class="btn" type="button" id="textImport">Import text backup</button>
+          <button class="btn danger" type="button" id="textResetAll">Reset all words</button>
+        </div>
+        <input type="file" id="textImportFile" accept="application/json,.json" hidden>
+      </div>
+    </section>
+  </section>
+
   <!-- ==================== TAB 5: OPENROUTER AI CHATBOT ==================== -->
   <section class="admin-tab-pane" data-tab="ai">
     <div class="ai-shell">
@@ -540,6 +564,7 @@
   <button class="admin-nav-btn" type="button" data-nav="teams"><span class="nav-ico">👥</span>Teams</button>
   <button class="admin-nav-btn" type="button" data-nav="rounds"><span class="nav-ico">⏱</span>Rounds</button>
   <button class="admin-nav-btn" type="button" data-nav="show"><span class="nav-ico">⚙</span>Show</button>
+  <button class="admin-nav-btn" type="button" data-nav="text"><span class="nav-ico">✎</span>Text</button>
   <button class="admin-nav-btn" type="button" data-nav="ai"><span class="nav-ico">✨</span>AI Bot</button>
 </nav>
 
@@ -556,8 +581,10 @@
     });
   });
 </script>
+<script src="assets/texts.js"></script>
 <script src="assets/seed.js"></script>
 <script src="assets/admin.js"></script>
+<script src="assets/admin-texts.js"></script>
 <script src="assets/admin-ai.js"></script>
 </body>
 </html>
