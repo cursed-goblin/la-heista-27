@@ -64,7 +64,7 @@
       edition: String(c.edition || "'27"),
       subtitle: String(c.subtitle || "Management Fest · Live Asset Standings"),
       currency: (String(c.currency || "₹").trim() || "₹").slice(0, 3),
-      defaultAsset: Math.max(0, Number(c.defaultAsset) || 1000000),
+      defaultAsset: Math.max(0, Number(c.defaultAsset) || 1000),
       purchaseMinutes: c.purchaseMinutes !== undefined && c.purchaseMinutes !== ""
         ? Math.max(0, Number(c.purchaseMinutes) || 0) : 5,
       swapMinutes: c.swapMinutes !== undefined && c.swapMinutes !== ""

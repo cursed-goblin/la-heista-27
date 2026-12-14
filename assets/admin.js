@@ -736,7 +736,7 @@
   /* ---------------- structural actions ---------------- */
 
   function addRuleItem() {
-    data.rules.items.push({ id: uid("lot"), name: "New lot", price: 1000000, rule: "" });
+    data.rules.items.push({ id: uid("lot"), name: "New lot", price: 1000, rule: "" });
     renderRules();
     renderLiveControls();
     saveNow({ quiet: true });
@@ -917,7 +917,7 @@
       name,
       short: L.initials(name).slice(0, 4),
       establishment: "",
-      asset: 1000000,
+      asset: 1000,
       prevRank: null,
       color: L.PALETTE[index % L.PALETTE.length],
       note: ""

@@ -184,7 +184,7 @@
           <div class="field"><label for="tShort">Short code</label><input id="tShort" maxlength="4" placeholder="T01"></div>
           <div class="field"><label for="tColor">Colour</label><input id="tColor" type="color" value="#f04b23"></div>
         </div>
-        <div class="field"><label for="tStart">Starting asset</label><input id="tStart" type="number" min="0" step="1000" placeholder="1000000"></div>
+        <div class="field"><label for="tStart">Starting asset</label><input id="tStart" type="number" min="0" step="1" placeholder="1000"></div>
         <div class="form-actions">
           <button class="primary" id="teamSubmit" type="submit">Add team</button>
           <button class="ghost" id="cancelTeamEdit" type="button" hidden>Cancel</button>
@@ -197,7 +197,7 @@
 
       <details class="bulk">
         <summary>Bulk add teams</summary>
-        <textarea id="bulkTeams" rows="4" placeholder="Team 01 | Hospital | T01 | #e2606b | 1000000"></textarea>
+        <textarea id="bulkTeams" rows="4" placeholder="Team 01 | Hospital | T01 | #e2606b | 1000"></textarea>
         <button class="ghost wide" id="bulkTeamsBtn" type="button">Add teams from list</button>
       </details>
 

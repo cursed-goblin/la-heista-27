@@ -145,15 +145,14 @@ window.LH_LIVE = (() => {
 
     rules: {
       title: "Rules of the room",
-      intro: "Six teams enter with ₹10,00,000 and one establishment. Three rounds. Each round has a purchase window, a swap window, and one crisis. The board compounds after every reveal.",
+      intro: "Six teams enter with ₹1,000 and one establishment. Three rounds. Each round has a purchase window, a swap window, and one crisis. The board compounds after every reveal.",
       itemTitle: "The lots",
       items: [
-        { id: "lot-01", name: "Hospital", price: 1000000, rule: "High stability. Medical crises hit hard, but new technology can lift it." },
-        { id: "lot-02", name: "Air Force", price: 1000000, rule: "Defence contracts move the value. A new contract is a double-digit lift." },
-        { id: "lot-03", name: "Police Station", price: 1000000, rule: "Security is the asset. System failures cut value; government grants restore it." },
-        { id: "lot-04", name: "Hotel & Restaurant", price: 1000000, rule: "Tourism moves the room. A development boom is the biggest single lift." },
-        { id: "lot-05", name: "Garage", price: 1000000, rule: "Equipment-heavy. Breakdowns hurt; partnerships bring the value back." },
-        { id: "lot-06", name: "Open Lot", price: 1000000, rule: "Unassigned. The moderator assigns this establishment before the first bid." }
+        { id: "lot-01", name: "Hospital", price: 260, rule: "High stability. Medical crises hit hard, but new technology can lift it." },
+        { id: "lot-02", name: "Air Force", price: 170, rule: "Defence contracts move the value. A new contract is a double-digit lift." },
+        { id: "lot-03", name: "Police Station", price: 220, rule: "Security is the asset. System failures cut value; government grants restore it." },
+        { id: "lot-04", name: "Hotel & Restaurant", price: 210, rule: "Tourism moves the room. A development boom is the biggest single lift." },
+        { id: "lot-05", name: "Garage", price: 140, rule: "Equipment-heavy. Breakdowns hurt; partnerships bring the value back." }
       ],
       generalTitle: "How the room runs",
       general: [
@@ -212,12 +211,12 @@ window.LH_LIVE = (() => {
     revealed: {},
 
     teams: [
-      { id: "t-01", name: "Team Ace",   short: "ACE", establishment: "Hotel & Restaurant", asset: 1200000, prevRank: 1, color: "#6fa8dc", note: "R3 · Tourism Development +20%" },
-      { id: "t-02", name: "Team Blaze", short: "BLZ", establishment: "Air Force",           asset: 1100000, prevRank: 2, color: "#e0a458", note: "R1 · New Defence Contract +10%" },
-      { id: "t-03", name: "Team Storm", short: "STM", establishment: "",                    asset: 1000000, prevRank: 3, color: "#9db4c0", note: "No establishment assigned" },
-      { id: "t-04", name: "Team Alpha", short: "ALP", establishment: "Hospital",            asset: 977500,  prevRank: 4, color: "#e2606b", note: "R3 · New Medical Technology +15%" },
-      { id: "t-05", name: "Team Nova",  short: "NOV", establishment: "Police Station",      asset: 850000,  prevRank: 5, color: "#7fb069", note: "R2 · Security System Failure −15%" },
-      { id: "t-06", name: "Team Spark", short: "SPK", establishment: "Garage",              asset: 800000,  prevRank: 6, color: "#f4d35e", note: "R3 · Major Equipment Breakdown −20%" }
+      { id: "t-01", name: "Team Ace",   short: "ACE", establishment: "Hotel & Restaurant", asset: 1200, prevRank: 1, color: "#6fa8dc", note: "R3 · Tourism Development +20%" },
+      { id: "t-02", name: "Team Blaze", short: "BLZ", establishment: "Air Force",           asset: 1100, prevRank: 2, color: "#e0a458", note: "R1 · New Defence Contract +10%" },
+      { id: "t-03", name: "Team Storm", short: "STM", establishment: "",                    asset: 1000, prevRank: 3, color: "#9db4c0", note: "No establishment assigned" },
+      { id: "t-04", name: "Team Alpha", short: "ALP", establishment: "Hospital",            asset: 977,  prevRank: 4, color: "#e2606b", note: "R3 · New Medical Technology +15%" },
+      { id: "t-05", name: "Team Nova",  short: "NOV", establishment: "Police Station",      asset: 850,  prevRank: 5, color: "#7fb069", note: "R2 · Security System Failure −15%" },
+      { id: "t-06", name: "Team Spark", short: "SPK", establishment: "Garage",              asset: 800,  prevRank: 6, color: "#f4d35e", note: "R3 · Major Equipment Breakdown −20%" }
     ]
   };
 
